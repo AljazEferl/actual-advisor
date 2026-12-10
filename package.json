@@ -1,0 +1,33 @@
+{
+  "name": "actual-advisor",
+  "version": "0.1.0",
+  "description": "Personal finance advisor on top of Actual Budget: 50/30/20, debt payoff (avalanche/snowball), net worth and Slovenian tax-advantaged accounts.",
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "DEMO=1 node --watch src/server.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc -p ."
+  },
+  "keywords": [
+    "actual-budget",
+    "personal-finance",
+    "budget",
+    "debt-free",
+    "50-30-20",
+    "slovenia"
+  ],
+  "author": "Aljaž Eferl",
+  "license": "MIT",
+  "dependencies": {
+    "@actual-app/api": "^26.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}

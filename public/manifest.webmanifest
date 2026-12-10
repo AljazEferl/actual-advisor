@@ -1,0 +1,9 @@
+{
+  "name": "Svetovalec za proračun",
+  "short_name": "Svetovalec",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F5F1",
+  "theme_color": "#14181B",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

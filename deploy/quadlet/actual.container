@@ -1,0 +1,19 @@
+# Actual Budget server. Listens only on localhost; reach it via Tailscale serve.
+[Unit]
+Description=Actual Budget server
+After=network-online.target
+
+[Container]
+ContainerName=actual
+Image=docker.io/actualbudget/actual-server:26.12.0
+Network=budget.network
+PublishPort=127.0.0.1:5006:5006
+Volume=/srv/budget/actual:/data:Z
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

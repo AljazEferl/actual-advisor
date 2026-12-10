@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Your financial data — never commit
+data/
+*.sqlite
+*.db
+*.csv
+*.json.tmp
+actual-cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+deploy/backup/restic.env
+
+# Misc
+.DS_Store
+*.log

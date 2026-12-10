@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup Actual + advisor to R2 (restic)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/budget-backup.sh
+Nice=10

@@ -1,0 +1,24 @@
+# actual-advisor. Build the image first: podman build -t localhost/actual-advisor:latest .
+[Unit]
+Description=actual-advisor (budget advisor on top of Actual)
+Requires=actual.service
+After=actual.service
+
+[Container]
+ContainerName=advisor
+Image=localhost/actual-advisor:latest
+Network=budget.network
+PublishPort=127.0.0.1:5007:5007
+Volume=/srv/budget/advisor:/data:Z
+EnvironmentFile=/srv/budget/advisor.env
+Environment=HOST=0.0.0.0 PORT=5007 DATA_DIR=/data
+ReadOnly=true
+Tmpfs=/tmp
+NoNewPrivileges=true
+DropCapability=ALL
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
