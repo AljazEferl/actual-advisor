@@ -53,6 +53,11 @@ export function summarizeBuckets(snapshot: MonthSnapshot): BucketSummary {
 
 /** Heuristic first guess for a category's bucket, by Slovene/English name. */
 export function guessBucket(name: string, group = ''): Bucket {
+  // Group name wins: groups named after the buckets map directly.
+  const g = group.toLowerCase();
+  if (/potreb|needs/.test(g)) return 'needs';
+  if (/želj|zelj|wants/.test(g)) return 'wants';
+  if (/prihodnost|future|savings|varč/.test(g)) return 'savings';
   const s = `${group} ${name}`.toLowerCase();
   const has = (...words: string[]) => words.some((w) => s.includes(w));
   if (has('varč', 'savings', 'invest', 'etf', 'pokojnin', 'inr', 'rezerv', 'dolg', 'debt', 'odplač')) return 'savings';

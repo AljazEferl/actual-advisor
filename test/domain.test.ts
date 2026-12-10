@@ -30,6 +30,9 @@ test('bucket and account kind guesses', () => {
   assert.equal(guessBucket('Najemnina'), 'needs');
   assert.equal(guessBucket('Restavracije in dostava'), 'wants');
   assert.equal(guessBucket('Varčevanje'), 'savings');
+  assert.equal(guessBucket('Restavracije', 'Potrebe'), 'needs');
+  assert.equal(guessBucket('Kredit', 'Prihodnost'), 'savings');
+  assert.equal(guessBucket('Hrana', 'Želje'), 'wants');
   assert.equal(guessKind('Modra zavarovalnica', 100), 'pension');
   assert.equal(guessKind('INR', 100), 'inr');
   assert.equal(guessKind('Kreditna kartica', -5), 'debt');
