@@ -13,6 +13,8 @@ export interface Config {
     syncIntervalSec: number;
   } | null;
   basicAuth: { user: string; password: string } | null;
+  /** Link to the Actual UI shown in the advisor header (optional). */
+  actualPublicUrl: string | null;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env, argv: string[] = process.argv): Config {
@@ -39,6 +41,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, argv: string[] 
             syncIntervalSec: Number(env.SYNC_INTERVAL_SEC ?? 120),
           }
         : null,
+    actualPublicUrl: /^https?:\/\//.test(env.ACTUAL_PUBLIC_URL ?? '') ? env.ACTUAL_PUBLIC_URL! : null,
     basicAuth:
       env.ADVISOR_USER && env.ADVISOR_PASSWORD ? { user: env.ADVISOR_USER, password: env.ADVISOR_PASSWORD } : null,
   };

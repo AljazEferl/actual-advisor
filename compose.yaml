@@ -1,0 +1,32 @@
+# Run Actual Budget + advisor together on your own computer (Docker Desktop or Podman).
+#   cp .env.example .env   (fill in ACTUAL_PASSWORD and ACTUAL_SYNC_ID after first Actual setup)
+#   docker compose up -d --build
+# Actual:  http://127.0.0.1:5006     Advisor: http://127.0.0.1:5007
+services:
+  actual:
+    image: docker.io/actualbudget/actual-server:26.12.0
+    container_name: actual
+    ports:
+      - "127.0.0.1:5006:5006"
+    volumes:
+      - ./data/actual:/data
+    restart: unless-stopped
+
+  advisor:
+    build: .
+    container_name: advisor
+    depends_on:
+      - actual
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ACTUAL_SERVER_URL: http://actual:5006
+      HOST: 0.0.0.0
+      PORT: "5007"
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:5007:5007"
+    volumes:
+      - ./data/advisor:/data
+    restart: unless-stopped

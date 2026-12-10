@@ -41,12 +41,16 @@ npm test                # unit + integration tests
 npm run typecheck
 ```
 
-## Connect to Actual
+## Run Actual + advisor together
 
 ```bash
-cp .env.example .env    # set ACTUAL_SERVER_URL, ACTUAL_PASSWORD, ACTUAL_SYNC_ID
-npm start
+cp .env.example .env
+docker compose up -d --build   # Actual :5006, advisor :5007
 ```
+
+Set up Actual at http://127.0.0.1:5006, copy its Sync ID into `.env` (with `ACTUAL_PASSWORD`), run `docker compose up -d` again.
+
+Without Docker: point `ACTUAL_SERVER_URL` in `.env` to your Actual server and run `npm start` (`.env` is loaded automatically).
 
 Keep the `@actual-app/api` version equal to your Actual server version.
 

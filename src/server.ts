@@ -103,7 +103,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     case 'GET /api/overview': {
       const month = url.searchParams.get('month') ?? currentMonth();
       if (!MONTH_RE.test(month)) throw new BadRequest('month: YYYY-MM');
-      return send(res, 200, await engine.overview(month));
+      return send(res, 200, { ...(await engine.overview(month)), actualUrl: cfg.actualPublicUrl });
     }
     case 'GET /api/config': {
       const [categories, accounts] = await Promise.all([engine.categories(), engine.accounts()]);

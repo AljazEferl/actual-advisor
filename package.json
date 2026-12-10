@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Personal finance advisor on top of Actual Budget: 50/30/20, debt payoff (avalanche/snowball), net worth and Slovenian tax-advantaged accounts.",
   "scripts": {
-    "start": "node src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
     "demo": "node src/server.ts --demo",
     "dev": "node --watch src/server.ts --demo",
     "test": "node --test \"test/*.test.ts\"",

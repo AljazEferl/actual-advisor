@@ -1,3 +1,26 @@
+# Actual Budget + svetovalec
+
+Ta repo je **svetovalec**. Actual Budget je samostojen odprtokodni projekt (github.com/actualbudget/actual), ki ga ne spreminjamo. Uporabljamo njegovo uradno sliko `actualbudget/actual-server`, svetovalec pa iz nje bere podatke prek uradnega API-ja (samo branje).
+
+- **Actual** (port 5006): vnos transakcij, računi, bančna sinhronizacija, kategorije, envelope proračun.
+- **Svetovalec** (port 5007): 50/30/20, lestvica korakov, dolgovi, premoženje, davčne priložnosti, nasveti.
+
+## Lokalno na svojem računalniku (Docker Desktop)
+
+```powershell
+copy .env.example .env
+docker compose up -d --build
+```
+
+1. Odpri http://127.0.0.1:5006, nastavi geslo in ustvari proračun.
+2. V Actual: Settings → Show advanced settings → kopiraj **Sync ID**.
+3. V `.env` vpiši `ACTUAL_PASSWORD` in `ACTUAL_SYNC_ID`, nato `docker compose up -d` (svetovalec se ponovno zažene).
+4. Odpri http://127.0.0.1:5007 — svetovalec zdaj kaže tvoje podatke iz Actual.
+
+Brez Dockerja: Actual zaženi po navodilih na actualbudget.org, v `.env` nastavi `ACTUAL_SERVER_URL=http://127.0.0.1:5006`, nato `npm install` in `npm start` (`.env` se naloži samodejno).
+
+---
+
 # Namestitev na Hetzner (Rocky Linux + Podman)
 
 Rezultat: Actual Budget in svetovalec tečeta na tvojem obstoječem Hetzner strežniku, dostopna sta **samo prek Tailscale** (HTTPS brez lastne domene), podatki se vsako noč šifrirano varnostno kopirajo na Cloudflare R2. Dodatnih stroškov ni.

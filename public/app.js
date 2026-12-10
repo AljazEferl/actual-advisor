@@ -29,7 +29,7 @@ function header(title) {
   const o = state.overview;
   const demo = o?.source === 'demo';
   return `<div class="head"><div><div class="muted">${o ? esc(monthName(o.month)) : ''}</div><h1>${esc(title)}</h1></div>
-    <span class="pill ${demo ? 'demo' : ''}">${demo ? 'Demo podatki' : 'Actual Budget'}</span></div>`;
+    ${!demo && o?.actualUrl ? `<a class="pill" href="${esc(o.actualUrl)}" target="_blank" rel="noopener">Odpri Actual ↗</a>` : `<span class="pill ${demo ? 'demo' : ''}">${demo ? 'Demo podatki' : 'Actual Budget'}</span>`}</div>`;
 }
 
 // ---------- Pregled ----------
