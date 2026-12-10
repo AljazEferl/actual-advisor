@@ -158,8 +158,10 @@ Davčne meje so v `src/domain/tax-si.ts`. Vsako leto dodaj vnos za novo leto (me
 ## Lokalni razvoj
 
 ```bash
-npm ci
-npm run dev        # demo podatki, samodejni restart
+node -v           # mora biti 22.18 ali novejši
+npm install
+npm run demo       # demo podatki (deluje tudi v PowerShellu)
+npm run dev        # demo + samodejni restart ob spremembah
 npm test
 npm run typecheck
 ```

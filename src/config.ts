@@ -15,9 +15,9 @@ export interface Config {
   basicAuth: { user: string; password: string } | null;
 }
 
-export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
+export function loadConfig(env: NodeJS.ProcessEnv = process.env, argv: string[] = process.argv): Config {
   const dataDir = resolve(env.DATA_DIR ?? './data');
-  const demo = env.DEMO === '1' || env.DEMO === 'true';
+  const demo = env.DEMO === '1' || env.DEMO === 'true' || argv.includes('--demo');
   const hasActual = Boolean(env.ACTUAL_SERVER_URL && env.ACTUAL_PASSWORD && env.ACTUAL_SYNC_ID);
   if (!demo && !hasActual) {
     throw new Error(

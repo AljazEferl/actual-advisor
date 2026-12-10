@@ -35,8 +35,8 @@ but the core logic is country-agnostic.
 ## Quick start (demo data)
 
 ```bash
-npm ci
-DEMO=1 npm start        # http://127.0.0.1:5007
+npm install
+npm run demo            # http://127.0.0.1:5007 (works on Windows, macOS, Linux)
 npm test                # unit + integration tests
 npm run typecheck
 ```
