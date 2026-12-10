@@ -22,6 +22,14 @@ fi
 echo "==> User and directories"
 id "$APP_USER" >/dev/null 2>&1 || useradd --system --create-home --shell /sbin/nologin "$APP_USER"
 loginctl enable-linger "$APP_USER"
+# Rootless Podman needs subordinate UID/GID ranges; `useradd --system` does not create them.
+if ! grep -q "^$APP_USER:" /etc/subuid || ! grep -q "^$APP_USER:" /etc/subgid; then
+  START=$(awk -F: '{e=$2+$3; if (e>m) m=e} END {print (m>100000 ? m : 100000)}' /etc/subuid /etc/subgid)
+  END=$((START + 65535))
+  usermod --add-subuids "$START-$END" --add-subgids "$START-$END" "$APP_USER"
+  echo "   subuid/subgid za $APP_USER: $START-$END"
+  sudo -u "$APP_USER" -H bash -c "cd /tmp && XDG_RUNTIME_DIR=/run/user/\$(id -u) podman system migrate" || true
+fi
 install -d -o "$APP_USER" -g "$APP_USER" -m 700 "$BASE" "$BASE/actual" "$BASE/advisor"
 
 if [ ! -f "$BASE/advisor.env" ]; then
