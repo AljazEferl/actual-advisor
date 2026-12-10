@@ -94,7 +94,7 @@ Račune, kot so Modra, INR in ETF, dodaj kot **off-budget** račune (vrednost po
 ## 5. Nastavi svetovalca
 
 ```bash
-sudo -u budget nano /srv/budget/advisor.env
+sudo nano /srv/budget/advisor.env
 ```
 
 ```ini

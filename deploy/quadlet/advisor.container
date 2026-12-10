@@ -9,7 +9,7 @@ ContainerName=advisor
 Image=localhost/actual-advisor:latest
 Network=budget.network
 PublishPort=127.0.0.1:5007:5007
-Volume=/srv/budget/advisor:/data:Z
+Volume=/srv/budget/advisor:/data:Z,U
 EnvironmentFile=/srv/budget/advisor.env
 Environment=HOST=0.0.0.0 PORT=5007 DATA_DIR=/data
 ReadOnly=true
