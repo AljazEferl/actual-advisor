@@ -13,7 +13,9 @@ services:
     restart: unless-stopped
 
   advisor:
-    build: .
+    build:
+      context: .
+      dockerfile: Containerfile
     container_name: advisor
     depends_on:
       - actual
