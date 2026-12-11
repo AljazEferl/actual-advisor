@@ -46,7 +46,8 @@ function renderPregled() {
   const overNote = b.buckets.filter((x) => x.over > 0).map((x) => `${BUCKET_LABEL[x.bucket].split(' ')[0]} so ${eur(x.over)} nad planom.`).join(' ');
   const L = o.ladder;
   const steps = L.steps.map((s) => `<span class="${s.done ? 'done' : s.n === L.current.n ? 'now' : ''}" title="${esc(s.title)}"></span>`).join('');
-  const top = o.advice.find((a) => a.tipId !== 'baby-steps');
+  // Skip advice that only repeats the ladder step shown right above it.
+  const top = o.advice.find((a) => a.tipId !== 'baby-steps' && !a.message.includes(L.current.detail) && !L.current.detail.includes(a.message));
   app.innerHTML = `${header('Pregled')}
     <section class="card dark">
       <div class="row"><div><div class="muted">Neto prihodek ta mesec</div><div class="big">${eur(b.income)}</div></div>

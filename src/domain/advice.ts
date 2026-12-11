@@ -161,7 +161,7 @@ export function personalAdvice(ctx: AdviceContext): Advice[] {
   }
   if (ladderCurrent.n >= 3 && dpz.remaining > 0) {
     const urgent = ctx.month >= 10;
-    out.push({ tipId: 'tax-advantaged', priority: urgent ? 1 : 3, message: `Do olajšave za dodatno pokojninsko lahko letos vplačaš še ${eur(dpz.remaining)}${urgent ? ' — rok je 31. 12.' : ''}.` });
+    out.push({ tipId: 'tax-advantaged', priority: urgent ? 1 : 3, message: `Do olajšave za dodatno pokojninsko lahko letos vplačaš še ${eur(dpz.remaining)}${urgent ? ' (rok: 31. december).' : '.'}` });
   }
   if (ladderCurrent.n >= 4 && inr.remainingThisYear > 0) {
     out.push({ tipId: 'tax-advantaged', priority: 3, message: `Na INR lahko letos vplačaš še ${eur(inr.remainingThisYear)}.` });
