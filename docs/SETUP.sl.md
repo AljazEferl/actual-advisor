@@ -165,6 +165,26 @@ getenforce
 
 Dodatno: v Hetzner Cloud Firewall dovoli vhodno samo TCP 22 (ali niti tega, če uporabljaš `tailscale ssh`) in UDP 41641 za Tailscale. Preveri, da `ss -tlnp | grep -E '5006|5007'` kaže samo `127.0.0.1`.
 
+## Začetni vnos (seed): računi, kategorije, proračun in dolgovi naenkrat
+
+Namesto ročnega ustvarjanja računov in kategorij lahko enkrat zaženeš skripto, ki vse vnese iz JSON načrta. Dela samo dodajanje: nič ne briše, obstoječe račune in kategorije prepozna po imenu, ponovni zagon je varen.
+
+1. Kopiraj `seed/example.json` v `seed/moj.local.json` (datoteke `*.local.json` git ignorira, ker vsebujejo tvoje zneske) in vpiši svoje. Vsi zneski so v **centih** (`150000` = 1.500,00 €). Za obstoječi račun lahko z `"reconcile": true` dodaš eno uskladitveno transakcijo na dejansko stanje.
+2. Skripta potrebuje delujoč Actual in svetovalca (izpolnjen `advisor.env`). Najprej poženi **suhi zagon**, ki nič ne zapiše:
+
+```bash
+# Načrt pošlješ skozi stdin, da ne pristane v kontejnerju.
+BUDGET_UID=$(id -u budget)
+sudo -u budget XDG_RUNTIME_DIR=/run/user/$BUDGET_UID podman exec -i advisor \
+  node src/seed/cli.ts - --dry-run < ~/moj.local.json
+```
+
+3. Če je izpis prav, ponovi brez `--dry-run`. Na koncu izpiše **To Budget** za izbrani mesec. Del `advisor` vnese dolgove, vrste računov in nastavitve prek API-ja svetovalca. Če svetovalec že ima dolgove, jih ne prepiše (dodaj `--force-advisor`).
+
+Lokalno (brez kontejnerja): `npm run seed -- seed/moj.local.json --dry-run` z izpolnjenim `.env`.
+
+Uskladitev stanja (`reconcile`) se izvede samo enkrat na račun. Skripta si to zapomni z opombo na transakciji, zato ponovni zagon nikoli ne prepiše tvojih pravih transakcij.
+
 ## Posodobitve
 
 ```bash

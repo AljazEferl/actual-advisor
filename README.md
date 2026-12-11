@@ -70,9 +70,13 @@ Full guide (Slovenian): [docs/SETUP.sl.md](docs/SETUP.sl.md) — Hetzner + Podma
 
 All amounts are integer cents.
 
+## One-time setup from a plan
+
+`npm run seed -- seed/example.json --dry-run` creates accounts, categories, this month's budget, recurring items and advisor debts from a JSON plan (see `seed/example.json`; amounts in cents). It only adds and matches by name, so re-running is safe. Personal plans named `seed/*.local.json` are git-ignored. Details: `docs/SETUP.sl.md`.
+
 ## Privacy
 
-Your data never leaves your server. The repository contains only code; `data/`, `.env` and backups are git-ignored.
+Your data never leaves your server. The repository contains only code; `data/`, `.env`, backups and `seed/*.local.json` are git-ignored.
 
 ## Disclaimer
 

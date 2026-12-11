@@ -18,3 +18,6 @@ deploy/backup/restic.env
 # Misc
 .DS_Store
 *.log
+
+# Personal seed plans (real balances) — never commit
+seed/*.local.json

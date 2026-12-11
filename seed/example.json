@@ -1,0 +1,125 @@
+{
+  "month": "2026-12",
+  "accounts": [
+    {
+      "name": "Tekoči račun",
+      "balance": 150000,
+      "reconcile": true
+    },
+    {
+      "name": "Rezerva",
+      "balance": 300000
+    },
+    {
+      "name": "Kreditna kartica",
+      "offbudget": true,
+      "balance": -80000
+    },
+    {
+      "name": "ETF",
+      "offbudget": true,
+      "balance": 100000
+    }
+  ],
+  "incomeCategories": [
+    "Inštrukcije"
+  ],
+  "groups": [
+    {
+      "name": "Potrebe",
+      "renameFrom": "Usual Expenses",
+      "categories": [
+        {
+          "name": "Hrana",
+          "renameFrom": "Food"
+        },
+        {
+          "name": "Položnice",
+          "renameFrom": "Bills"
+        },
+        "Kredit",
+        "Zavarovanja",
+        "Prevoz/gorivo",
+        "Zdravje"
+      ]
+    },
+    {
+      "name": "Želje",
+      "categories": [
+        "Naročnine",
+        "Restavracije",
+        "Zabava",
+        {
+          "name": "Nakupi",
+          "renameFrom": "General"
+        }
+      ]
+    },
+    {
+      "name": "Prihodnost",
+      "renameFrom": "Investments and Savings",
+      "categories": [
+        {
+          "name": "Rezerva",
+          "renameFrom": "Savings"
+        },
+        "Vlaganje ETF",
+        "Odplačilo dolgov",
+        "Letni stroški"
+      ]
+    }
+  ],
+  "hide": [
+    "Bills (Flexible)"
+  ],
+  "budget": {
+    "Rezerva": 300000,
+    "Kredit": 20000,
+    "Zavarovanja": 8000
+  },
+  "schedules": [
+    {
+      "name": "Kredit",
+      "account": "Tekoči račun",
+      "payee": "Banka (kredit)",
+      "amount": -20000,
+      "day": 15,
+      "start": "2026-12-15",
+      "endAfter": 24,
+      "category": "Kredit"
+    },
+    {
+      "name": "Plačilo kartice",
+      "account": "Tekoči račun",
+      "payee": "Kartica",
+      "transferTo": "Kreditna kartica",
+      "amount": -8000,
+      "day": 25,
+      "start": "2026-12-25",
+      "category": "Odplačilo dolgov"
+    }
+  ],
+  "advisor": {
+    "debts": [
+      {
+        "name": "Kredit",
+        "balance": 480000,
+        "apr": 0,
+        "minPayment": 20000
+      },
+      {
+        "name": "Kreditna kartica",
+        "account": "Kreditna kartica",
+        "balance": 80000,
+        "apr": 0,
+        "minPayment": 8000
+      }
+    ],
+    "accountKinds": {
+      "Tekoči račun": "checking",
+      "Rezerva": "savings",
+      "Kreditna kartica": "debt",
+      "ETF": "investment"
+    }
+  }
+}
