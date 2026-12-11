@@ -13,6 +13,21 @@
   <main id="app" aria-live="polite">
     <p class="muted pad">Nalagam …</p>
   </main>
+  <footer class="disclaimer">
+    <strong>Ni finančni nasvet</strong> · Not financial advice ·
+    <button type="button" class="linkish" data-open-disclaimer>Več / More</button>
+  </footer>
+  <dialog id="disclaimer" aria-labelledby="disc-title">
+    <form method="dialog" class="disc">
+      <div class="kicker">Pomembno · Important</div>
+      <h2 id="disc-title">To ni finančni nasvet</h2>
+      <p>Svetovalec je izobraževalno orodje. Izračuni in nasveti so splošni, temeljijo na podatkih, ki jih vneseš sam, in so lahko netočni ali zastareli (npr. davčne meje). Ne upoštevajo tvojega celotnega položaja in ne nadomeščajo pooblaščenega finančnega, davčnega ali pravnega svetovalca. Za svoje odločitve odgovarjaš sam.</p>
+      <h2 lang="en">This is not financial advice</h2>
+      <p lang="en">This advisor is an educational tool. Its calculations and tips are general, based on data you enter, and may be inaccurate or out of date (e.g. tax limits). They do not consider your full situation and do not replace a licensed financial, tax or legal professional. You are solely responsible for your decisions.</p>
+      <label class="check"><input type="checkbox" id="disc-ok"> <span>Razumem in se strinjam. · I understand and agree.</span></label>
+      <button class="primary" id="disc-continue" value="ok" disabled>Nadaljuj · Continue</button>
+    </form>
+  </dialog>
   <nav class="tabs" aria-label="Zasloni">
     <a href="#pregled" data-tab="pregled">Pregled</a>
     <a href="#dolgovi" data-tab="dolgovi">Dolgovi</a>

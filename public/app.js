@@ -153,6 +153,7 @@ function renderNasveti() {
   const tips = o.tips.filter((t) => (f === 'zate' ? mine.has(t.id) : f === 'vse' ? true : t.cat === f));
   const filters = [['zate', 'Za tebe'], ['osnove', 'Osnove'], ['dolgovi', 'Dolgovi'], ['vlaganje', 'Vlaganje'], ['vse', 'Vse']];
   app.innerHTML = `${header('Nasveti')}
+    <div class="note warn">Splošni izobraževalni nasveti, ne finančni nasvet. Pred večjo odločitvijo se posvetuj s strokovnjakom.</div>
     <div class="seg" role="group">${filters.map(([k, l]) => `<button data-f="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
     <section class="card">
       ${tips.map((t) => `<article class="tip">
@@ -305,5 +306,30 @@ async function route() {
   }
 }
 
+// ---------- Not-financial-advice consent ----------
+// Shown on first visit (per browser) and from the footer link. Bump the version
+// when the text changes materially so everyone sees it again.
+const DISCLAIMER_KEY = 'advisor.disclaimer.v1';
+function disclaimerAccepted() {
+  try { return localStorage.getItem(DISCLAIMER_KEY) !== null; } catch { return false; }
+}
+function openDisclaimer(required) {
+  const dlg = document.getElementById('disclaimer');
+  const box = document.getElementById('disc-ok');
+  const btn = document.getElementById('disc-continue');
+  box.checked = !required;
+  btn.disabled = required;
+  box.onchange = () => { btn.disabled = !box.checked; };
+  // While consent is missing, Esc must not dismiss the dialog.
+  dlg.oncancel = (e) => { if (required) e.preventDefault(); };
+  dlg.onclose = () => {
+    if (!box.checked) return;
+    try { localStorage.setItem(DISCLAIMER_KEY, new Date().toISOString()); } catch { /* private mode: ask again next time */ }
+  };
+  dlg.showModal();
+}
+document.querySelector('[data-open-disclaimer]').addEventListener('click', () => openDisclaimer(false));
+
 window.addEventListener('hashchange', route);
 route();
+if (!disclaimerAccepted()) openDisclaimer(true);
